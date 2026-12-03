@@ -5,6 +5,7 @@ const PAGES = [
   { id: "ai", label: "My AI Learning" }, { id: "reflection", label: "My Reflection" },
 ];
 const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = $("#main"), chips = $("#chips"), cta = $("#cta");
 chips.innerHTML = PAGES.map((p) => `<a href="#/${p.id}" data-id="${p.id}">${p.label}</a>`).join("");
 
@@ -18,8 +19,31 @@ const media = (wall, prop, photo = "") => `<div class="media" data-wall="${wall}
 const stage = (wall, prop, inner) => `<section class="stage" data-wall="${wall}" data-r="28"><div class="stage-copy">${inner}</div><div class="stage-prop" data-prop="${prop}" role="img" aria-label="A 3D model you can drag to turn"></div></section>`;
 const card = (m, h, p, cls = "") => `<section class="card ${cls}">${m}<div class="body reveal"><h2>${h}</h2>${p}</div></section>`;
 
-const BUILT = [["mayor", "Mayor Minigun", "3D town shooter you can play in the browser"], ["pencil", "Pencil Insurance", "Stationery cover for students"], ["swapshelf", "SwapShelf", "Second-hand textbooks from seniors"], ["sketchspace", "SketchSpace", "Where artists improve together"], ["lift", "Lift", "Verified ride sharing for Indian cities"], ["puppet", "Puppet", "2D character rigging in the browser"], ["phantom", "Phantom", "Private encrypted messaging"], ["margin", "Margin", "Class 8 revision notes, flashcards and tests"], ["vex", "Vex", "AI helper for homework and games"], ["neon", "Neon Survivor", "3D cyberpunk roguelite"]];
-const built = () => `<div class="grid"><section class="card wide built"><div class="body reveal"><h2>Things I <em>built</em></h2><p class="lede">A few of my real projects, shipped as working apps.</p><div class="proj">${BUILT.map(([f, n, d]) => `<figure><img src="photos/${f}.jpg" alt="${n} screenshot" loading="lazy"><figcaption><b>${n}</b><span>${d}</span></figcaption></figure>`).join("")}</div></div></section></div>`;
+const BUILT = [
+  { f: "mayor", n: "Mayor Minigun", d: "3D town shooter", bg: "#0a0a14", fg: "#ffd23f", logo: "MAYOR<br>MINIGUN", cls: "lg-syne", url: "https://mayor-minigun.vercel.app", about: "A 3D shooter set in a town you defend as the mayor. Log in to save progress on your device, or jump in as a guest.", facts: [["Made with", "Godot"], ["Play on", "Browser, Windows and Android"], ["Tip", "Press P to switch the pixel look"]], dl: true },
+  { f: "pencil", n: "Pencil Insurance", d: "Stationery cover for students", bg: "#0e1020", fg: "#a99bff", logo: "<i>pencil</i>", cls: "lg-serif", url: "https://pencilinsurance.vercel.app", about: "Insurance for pencils, pens and geometry boxes. Lose it, claim it, get it back. Built with my friend Daksh.", facts: [["Plans", "From \u20b960 a month"], ["Claims", "Up to 5 per cycle"], ["Response", "Within 24 hours"]] },
+  { f: "swapshelf", n: "SwapShelf", d: "Second-hand textbooks", bg: "#f1f0ea", fg: "#14213d", logo: "SwapShelf", cls: "lg-syne", url: "https://swapshelf-lac.vercel.app", about: "Parents spend thousands on books that sit unused. SwapShelf lets students buy last year's books from seniors, graded by a four-tier rubric and handed over at a campus booth in week one.", facts: [["Saves", "40 to 60 percent off retail"], ["Grading", "Like New, Lightly Highlighted, Exam Annotated, Verified Gear"], ["Pickup", "Week 1 at school"]] },
+  { f: "sketchspace", n: "SketchSpace", d: "Where artists improve", bg: "#1a0b2e", fg: "#f5d0fe", logo: "SKETCH<br>SPACE", cls: "lg-syne", url: "https://sketch-space-self.vercel.app", about: "Every piece keeps its full history, so you can watch your own hand improve month over month. Critique points at the exact stroke.", facts: [["Feed", "No algorithm"], ["Your work", "Export everything, any time"], ["Price", "Free"]] },
+  { f: "lift", n: "Lift", d: "Verified ride sharing", bg: "#2563eb", fg: "#ffffff", logo: "&#8599; Lift", cls: "lg-syne", url: "https://joinlift.vercel.app", about: "Lift verifies every person in the car, then plans your metro and last mile as a single trip. Made for Bengaluru and still pre-launch.", facts: [["City", "Bengaluru"], ["Status", "Prototype, not launched"], ["Made for", "Design Hackathon 2026"]] },
+  { f: "puppet", n: "Puppet", d: "2D character rigging", bg: "#1c1a17", fg: "#ff6b3d", logo: "PUPPET", cls: "lg-syne", url: "https://puppet-pi.vercel.app", about: "Give your character a body. Import a drawing, clean it up, build a bone rig and animate it, all in the browser.", facts: [["Imports", "PNG, JPEG, WebP"], ["Steps", "Refine, Rig, Animate"], ["Saves", "On your device"]] },
+  { f: "phantom", n: "Phantom", d: "Private messaging", bg: "#0b0d12", fg: "#ffffff", logo: "phantom_", cls: "lg-mono", url: "https://project-e2kd7.vercel.app", about: "A private messaging space that disappears into the noise, so you can speak freely. Built on WebRTC.", facts: [["Parts", "Messages, Spaces, People"], ["Theme", "Light and dark"], ["Built with", "WebRTC"]] },
+  { f: "margin", n: "Margin", d: "Class 8 revision", bg: "#0d0d0d", fg: "#ffd400", logo: "Margin", cls: "lg-syne", url: "https://margin2026.vercel.app", about: "A revision site for my class: notes, flashcards, practice questions and tests, with an AI helper that can revise a whole syllabus from one prompt.", facts: [["Subjects", "Maths and English"], ["Tools", "Learn, Practice, Flashcards, Tests"], ["Linked to", "Vex"]] },
+  { f: "vex", n: "Vex", d: "AI for homework", bg: "#ffd400", fg: "#0d0d0d", logo: "Vex", cls: "lg-mono", url: "https://vex2026.vercel.app", about: "Homework, essays and games that run. Ask anything, pick step-by-step or a quick answer, and it can search the web.", facts: [["Modes", "Steps or Answer"], ["Credits", "A daily allowance"], ["Linked to", "Margin"]] },
+  { f: "neon", n: "Neon Survivor", d: "3D cyberpunk roguelite", bg: "#0a0420", fg: "#ff4fd8", logo: "NEON<br>SURVIVOR", cls: "lg-syne", url: "https://neonsurvivor.vercel.app", about: "Survive waves in a neon grid. Your gun fires on its own, so you aim, dodge and pick the right ability at the right time.", facts: [["Move", "WASD and mouse aim"], ["Abilities", "Keys 1 to 9"], ["Dash", "Space"]] },
+];
+const banner = (b) => `<div class="banner ${b.cls}" style="background:${b.bg};color:${b.fg}"><span>${b.logo}</span></div>`;
+const built = () => `<div class="grid"><section class="card wide built"><div class="body reveal"><h2>Things I <em>built</em></h2><p class="lede">Tap a project to see what it does and how it looks.</p><div class="proj">${BUILT.map((b, i) => `<button class="pcard" data-i="${i}" type="button" aria-label="${b.n}: ${b.d}">${banner(b)}<span class="pmeta"><b>${b.n}</b><span>${b.d}</span></span></button>`).join("")}</div></div></section>
+<dialog id="pd" class="pd" aria-labelledby="pdn"><div id="pdc"></div></dialog></div>`;
+function projects() {
+  const dlg = $("#pd"); if (!dlg) return;
+  const open = (i) => {
+    const b = BUILT[i];
+    $("#pdc").innerHTML = `${banner(b)}<button class="pdx" type="button" aria-label="Close">&times;</button><div class="pdb"><div class="pdt"><h3 id="pdn">${b.n}</h3><p class="pdd">${b.d}</p><p>${b.about}</p><dl>${b.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl><div class="row"><a class="btn pri" href="${b.url}" target="_blank" rel="noopener">Open live site</a>${b.dl && window.mmOk ? `<a class="btn" href="downloads/mayor-minigun.zip" download>Download for Windows</a>` : ""}</div></div><img class="pds" src="photos/${b.f}.jpg" alt="${b.n} screenshot"></div>`;
+    dlg.showModal(); $(".pdx", dlg).onclick = () => dlg.close();
+  };
+  $$(".pcard").forEach((el) => el.addEventListener("click", () => open(+el.dataset.i)));
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+}
 const html = {
   home: () => stage("home", "home", `<h1>Welcome to my <em>portfolio!</em></h1>
     <p class="lede">I am Arsh, and this is where I keep what I am learning. On this site you will find who I am, what I love doing, what I have learned about AI, and how this term went.</p>
@@ -114,7 +138,8 @@ function route() {
   scrollTo({ top: 0, behavior: "instant" });
   main.querySelectorAll("h1,h2").forEach(split);
   photos(); world?.mount(main); stepper();
-  const dl = $("#dlmm"); if (dl) fetch(dl.href, { method: "HEAD" }).then((r) => { if (r.ok) dl.hidden = false; }).catch(() => {});
+  fetch("downloads/mayor-minigun.zip", { method: "HEAD" }).then((r) => { window.mmOk = r.ok; const dl = $("#dlmm"); if (dl && r.ok) dl.hidden = false; }).catch(() => {});
+  projects();
   requestAnimationFrame(() => main.classList.add("go"));
   rio?.disconnect();
   rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); e.target.closest(".card")?.classList.add("go"); rio.unobserve(e.target); } }), { threshold: 0.15 });
