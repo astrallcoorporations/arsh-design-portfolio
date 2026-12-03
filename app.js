@@ -19,6 +19,18 @@ const media = (wall, prop, photo = "") => `<div class="media" data-wall="${wall}
 const stage = (wall, prop, inner) => `<section class="stage" data-wall="${wall}" data-r="28"><div class="stage-copy">${inner}</div><div class="stage-prop" data-prop="${prop}" role="img" aria-label="A 3D model you can drag to turn"></div></section>`;
 const card = (m, h, p, cls = "") => `<section class="card ${cls}">${m}<div class="body reveal"><h2>${h}</h2>${p}</div></section>`;
 
+const LOGOS = {
+  mayor: `<circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="4"/><g fill="currentColor"><rect x="19" y="18" width="6" height="28" rx="3"/><rect x="29" y="14" width="6" height="36" rx="3"/><rect x="39" y="18" width="6" height="28" rx="3"/></g><circle cx="32" cy="32" r="3" fill="var(--bn)"/>`,
+  pencil: `<path d="M32 5 56 14v18c0 14-10 23-24 27C18 55 8 46 8 32V14z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M40 20 24 36l-2 8 8-2 16-16z" fill="currentColor"/><path d="M37 23l4 4" stroke="var(--bn)" stroke-width="2.5"/>`,
+  swapshelf: `<g fill="currentColor"><rect x="8" y="30" width="9" height="22" rx="2"/><rect x="19" y="24" width="9" height="28" rx="2"/><rect x="30" y="32" width="9" height="20" rx="2"/></g><path d="M6 56h40" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M46 14h10m0 0-5-5m5 5-5 5M56 28H46m0 0 5-5m-5 5 5 5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  sketchspace: `<rect x="6" y="6" width="52" height="52" rx="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 42c8-18 14 6 20-10s8-6 12-14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="44" r="4" fill="currentColor"/>`,
+  lift: `<rect x="6" y="6" width="52" height="52" rx="14" fill="currentColor"/><path d="M22 42 42 22m0 0H27m15 0v15" fill="none" stroke="var(--bn)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  puppet: `<g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M32 16v18M32 22 18 30M32 22l14 8M32 34 22 54M32 34l10 20"/></g><g fill="currentColor"><circle cx="32" cy="10" r="6"/></g><g fill="var(--bn)" stroke="currentColor" stroke-width="3"><circle cx="18" cy="30" r="4"/><circle cx="46" cy="30" r="4"/><circle cx="32" cy="34" r="4"/><circle cx="22" cy="54" r="4"/><circle cx="42" cy="54" r="4"/></g>`,
+  phantom: `<path d="M12 56V28C12 14 21 6 32 6s20 8 20 22v28l-7-6-6 6-7-6-7 6-6-6z" fill="currentColor"/><circle cx="25" cy="29" r="4.5" fill="var(--bn)"/><circle cx="39" cy="29" r="4.5" fill="var(--bn)"/>`,
+  margin: `<rect x="10" y="6" width="44" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M22 6v52" stroke="currentColor" stroke-width="4"/><path d="M29 20h18M29 30h18M29 40h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`,
+  vex: `<rect x="10" y="8" width="8" height="48" rx="4" fill="currentColor"/><path d="M28 16h26M28 32h20M28 48h26" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>`,
+  neon: `<path d="M8 38a24 24 0 0 1 48 0z" fill="currentColor"/><path d="M14 28h36M10 33h44" stroke="var(--bn)" stroke-width="2.5"/><path d="M4 46h56M10 53h44M18 60h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`,
+};
 const BUILT = [
   { f: "mayor", n: "Mayor Minigun", d: "3D town shooter", bg: "#0a0a14", fg: "#ffd23f", logo: "MAYOR<br>MINIGUN", cls: "lg-syne", url: "https://mayor-minigun.vercel.app", about: "A 3D shooter set in a town you defend as the mayor. Log in to save progress on your device, or jump in as a guest.", facts: [["Made with", "Godot"], ["Play on", "Browser, Windows and Android"], ["Tip", "Press P to switch the pixel look"]], dl: true },
   { f: "pencil", n: "Pencil Insurance", d: "Stationery cover for students", bg: "#0e1020", fg: "#a99bff", logo: "<i>pencil</i>", cls: "lg-serif", url: "https://pencilinsurance.vercel.app", about: "Insurance for pencils, pens and geometry boxes. Lose it, claim it, get it back. Built with my friend Daksh.", facts: [["Plans", "From \u20b960 a month"], ["Claims", "Up to 5 per cycle"], ["Response", "Within 24 hours"]] },
@@ -31,7 +43,7 @@ const BUILT = [
   { f: "vex", n: "Vex", d: "AI for homework", bg: "#ffd400", fg: "#0d0d0d", logo: "Vex", cls: "lg-mono", url: "https://vex2026.vercel.app", about: "Homework, essays and games that run. Ask anything, pick step-by-step or a quick answer, and it can search the web.", facts: [["Modes", "Steps or Answer"], ["Credits", "A daily allowance"], ["Linked to", "Margin"]] },
   { f: "neon", n: "Neon Survivor", d: "3D cyberpunk roguelite", bg: "#0a0420", fg: "#ff4fd8", logo: "NEON<br>SURVIVOR", cls: "lg-syne", url: "https://neonsurvivor.vercel.app", about: "Survive waves in a neon grid. Your gun fires on its own, so you aim, dodge and pick the right ability at the right time.", facts: [["Move", "WASD and mouse aim"], ["Abilities", "Keys 1 to 9"], ["Dash", "Space"]] },
 ];
-const banner = (b) => `<div class="banner ${b.cls}" style="background:${b.bg};color:${b.fg}"><span>${b.logo}</span></div>`;
+const banner = (b) => `<div class="banner" style="background:${b.bg};color:${b.fg};--bn:${b.bg}"><svg viewBox="0 0 64 64" role="img" aria-label="${b.n} logo">${LOGOS[b.f]}</svg></div>`;
 const built = () => `<div class="grid"><section class="card wide built"><div class="body reveal"><h2>Things I <em>built</em></h2><p class="lede">Tap a project to see what it does and how it looks.</p><div class="proj">${BUILT.map((b, i) => `<button class="pcard" data-i="${i}" type="button" aria-label="${b.n}: ${b.d}">${banner(b)}<span class="pmeta"><b>${b.n}</b><span>${b.d}</span></span></button>`).join("")}</div></div></section>
 <dialog id="pd" class="pd" aria-labelledby="pdn"><div id="pdc"></div></dialog></div>`;
 function projects() {
@@ -44,12 +56,22 @@ function projects() {
   $$(".pcard").forEach((el) => el.addEventListener("click", () => open(+el.dataset.i)));
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 }
+const MARQ = ["Web apps", "3D models", "Games", "AI ideas", "Design", "Code"];
+const marquee = (rev = false, out = false) => { const t = MARQ.map((w) => `<span>${w}</span><i aria-hidden="true"></i>`).join(""); return `<div class="marq${rev ? " rev" : ""}${out ? " out" : ""}" aria-hidden="true"><div class="mt">${t}${t}${t}${t}</div></div>`; };
+const marqBlock = () => `<section class="marqs" aria-label="Web apps, 3D models, games, AI ideas, design and code">${marquee()}${marquee(true, true)}</section>`;
+const STATS = [[12, "+", "live websites shipped"], [200, "+", "low-poly 3D models built"], [3, "", "platforms Mayor Minigun runs on"], [1, "", "Design Hackathon entry, team 11215"]];
+const BADGES = ["Built Pencil Insurance with Daksh", "Shipped a 3D game for Windows, Android and iPhone", "Made a revision site my whole class can use", "Designed Lift, a ride sharing idea for Bengaluru"];
+const achievements = () => `<div class="grid"><section class="card wide ach"><div class="body reveal"><h2>My <em>achievements</em></h2><p class="lede">Real things I made, not just plans.</p>
+<div class="stats">${STATS.map(([n, x, l]) => `<div class="stat"><b><span class="count" data-to="${n}">0</span>${x}</b><span>${l}</span></div>`).join("")}</div>
+<ul class="badges">${BADGES.map((b) => `<li class="wob">${b}</li>`).join("")}</ul></div></section></div>`;
+const CYC = ["web apps", "3D worlds", "games", "tools for school"];
 const html = {
   home: () => stage("home", "home", `<h1>Welcome to my <em>portfolio!</em></h1>
+    <p class="cycler">I make <span class="cyc" id="cyc" aria-hidden="true">web apps</span><span class="sr">web apps, 3D worlds, games and tools for school</span></p>
     <p class="lede">I am Arsh, and this is where I keep what I am learning. On this site you will find who I am, what I love doing, what I have learned about AI, and how this term went.</p>
     <p>I enjoy ICT because it lets me build real things that people can open and use. This term I want to learn how to make my work look as good as it works.</p>
     <p>Please visit my <a href="#/about">About Me</a> page to see my story, or my <a href="#/ai">My AI Learning</a> page to see where AI is going.</p>
-    <div class="row"><a class="btn pri" href="#/about">About Me</a><a class="btn" href="#/ai">My AI Learning</a></div>`) + `<div class="grid">
+    <div class="row"><a class="btn pri" href="#/about">About Me</a><a class="btn" href="#/ai">My AI Learning</a></div>`) + marqBlock() + `<div class="grid">
     ${[["about", "About Me", "book", "My story, my strengths and what I want to do next.", "a"], ["interests", "My Interests", "laptop", "Web apps, 3D models and games I like to make.", "b"], ["ai", "My AI Learning", "globe", "Where AI is helping the planet, health, roads and schools.", "c"], ["reflection", "My Reflection", "rocket", "What I learned, what was hard and what comes next.", "e"]]
       .map(([id, t, pr, d, w]) => `<a class="card link" href="#/${id}">${media(w, pr)}<div class="body reveal"><h2>${t}</h2><p>${d}</p><span class="go-arrow">Open page →</span></div></a>`).join("")}</div>`,
 
@@ -57,7 +79,7 @@ const html = {
     <p class="lede">I am Arsh, a student who loves making things on computers. I started by playing games, and then I learned that I could build them. Now I make small websites and games that anyone can open.</p>`) + `<div class="grid three">
     ${card(media("a", "pillars"), "My <em>Strengths</em>", `<ul><li><b>I finish things.</b> I have shipped about twelve live websites, not just ideas.</li><li><b>I think visually.</b> I notice spacing, colour and how something feels to use.</li><li><b>I keep learning.</b> When something breaks I look for why and try again.</li></ul>`)}
     ${card(media("b", "subjects"), "My Favorite <em>Subjects</em>", `<h3>ICT</h3><p>It lets me turn an idea into something people can click, play and use.</p><h3>Maths</h3><p>Patterns and logic show up in everything I code, from game scores to 3D shapes.</p>`)}
-    ${card(media("c", "goals"), "My <em>Goals</em>", `<ul><li>Make my work look as good as it works.</li><li>Learn how AI is built so I can use it well and safely.</li></ul><h3>Fun facts</h3><p>I have built over 200 low-poly 3D models, and the models on this site were made in code.</p>`)}</div>`,
+    ${card(media("c", "goals"), "My <em>Goals</em>", `<ul><li>Make my work look as good as it works.</li><li>Learn how AI is built so I can use it well and safely.</li></ul><h3>Fun facts</h3><p>I have built over 200 low-poly 3D models, and the models on this site were made in code.</p>`)}</div>` + achievements(),
 
   interests: () => stage("interests", "home", `<h1>My <em>Interests</em></h1><p class="lede">Three things I love making, and why I keep coming back to them.</p>`) + `<div class="grid three">
     ${card(media("a", "laptop", "photos/code.jpg"), "Building <em>web apps</em>", `<p>I like making sites that really work, with buttons that respond and pages that load fast. Seeing a stranger use something I built is the best part.</p>`)}
@@ -125,6 +147,37 @@ function stepper() {
   pv.onclick = () => show(i - 1); nx.onclick = () => show(i + 1);
   show(0);
 }
+
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+const GL = "!<>-_\\/[]{}=+*^?#";
+function scramble(el, to) {
+  if (RM.matches) { el.textContent = to; return; }
+  const from = el.textContent; const n = Math.max(from.length, to.length); let f = 0;
+  clearInterval(el._t);
+  el._t = setInterval(() => {
+    let out = "";
+    for (let i = 0; i < n; i++) { const done = f > i * 1.4 + 6; out += done ? (to[i] || "") : (to[i] === " " ? " " : GL[Math.floor(Math.random() * GL.length)]); }
+    el.textContent = out; if (++f > n * 1.4 + 8) { clearInterval(el._t); el.textContent = to; }
+  }, 32);
+}
+let cycT;
+function effects() {
+  clearInterval(cycT);
+  const c = $("#cyc");
+  if (c) { let i = 0; cycT = setInterval(() => { if (!document.contains(c)) return clearInterval(cycT); i = (i + 1) % CYC.length; scramble(c, CYC[i]); }, 2600); }
+  $$(".wig").forEach((h) => { if (h.dataset.wig) return; h.dataset.wig = 1; h.setAttribute("aria-label", h.textContent); [...h.querySelectorAll(".w>span")].forEach((sp) => { const t = sp.textContent; sp.textContent = ""; sp.setAttribute("aria-hidden", "true"); [...t].forEach((ch, j) => { const l = document.createElement("span"); l.className = "lt"; l.style.setProperty("--j", j); l.textContent = ch; sp.append(l); }); }); });
+  const counts = $$(".count");
+  if (counts.length) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      const to = +e.target.dataset.to; if (RM.matches) return (e.target.textContent = to);
+      const t0 = performance.now(), dur = 1400;
+      const tick = (t) => { const k = Math.min(1, (t - t0) / dur); e.target.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }), { threshold: 0.6 });
+    counts.forEach((el) => io.observe(el));
+  }
+}
 function route() {
   const id = (location.hash.match(/^#\/(\w+)/) || [])[1];
   cur = PAGES.find((p) => p.id === id) || PAGES[0];
@@ -140,6 +193,8 @@ function route() {
   photos(); world?.mount(main); stepper();
   fetch("downloads/mayor-minigun.zip", { method: "HEAD" }).then((r) => { window.mmOk = r.ok; const dl = $("#dlmm"); if (dl && r.ok) dl.hidden = false; }).catch(() => {});
   projects();
+  main.querySelectorAll("h2").forEach((h) => h.classList.add("wig"));
+  effects();
   requestAnimationFrame(() => main.classList.add("go"));
   rio?.disconnect();
   rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); e.target.closest(".card")?.classList.add("go"); rio.unobserve(e.target); } }), { threshold: 0.15 });
